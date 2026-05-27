@@ -1,21 +1,25 @@
 <div align="center">
   <img src="./assets/Privitect-logo-20260527-00.png" alt="Privitect Logo" width="800"/>
-  <h1>Privitect – An Automated Privacy Risk Detection Tool</h1>
-  <p><em>Design <b>Priv</b>acy In. Arch<b>itect</b> Out The Risk.</em></p>
+  <h1>Privitect – An Automated Privacy Threat Detection Tool</h1>
+  <p><em>Design <b>Priv</b>acy In. Arch<b>itect</b> Out The threat.</em></p>
 </div>
 
-Privacy threat analysis is critical to verifying the privacy posture of an application, just as security threat analysis is essential for the secure software development lifecycle. **Privitect** extends [Threagile](https://threagile.io/), which is an open-source agile threat modeling toolkit, with a suite of **12 privacy rules** that automatically detect privacy risks in a system architecture model.
+Privacy Threat Modeling (PTM) is critical to engineering Privacy by Design into an application, just as security threat modeling is essential for the secure software development lifecycle. Within PTM, privacy threat analysis identifies technical data vulnerabilities during the design phase, helping engineers mitigate privacy risks before an application is built.
 
-The privacy rules are aligned with the [LINDDUN](https://linddun.org/) privacy threat modeling framework and risks from the [OWASP Top 10 Privacy Risks 2021](https://owasp.org/www-project-top-10-privacy-risks/). Given an architecture model (a YAML file), Privitect identifies potential privacy violations across [LINDDUN](https://linddun.org/threat-types/) threat categories such as `Linking`, `Identifying`, `Data Disclosure`, `Unawareness`, and `Non-compliance`.
+However, manual analysis is a cognitively heavy task that scales poorly. This bottleneck is driven by the sheer volume of modern data assets, complex cross-application data flows, and the highly context-dependent nature of privacy rules.
+
+To address this limitation, **Privitect** provides an automated privacy threat detection tool that offers self-service capabilities for developers and advanced analytical support for privacy architects. By extending [Threagile](https://threagile.io/), an open-source agile threat modeling toolkit, Privitect introduces a suite of **12 privacy rules** that automatically detect technical privacy threats directly within a system architecture model.
+
+Privitect's privacy rules are directly aligned with the [LINDDUN](https://linddun.org/) privacy threat modeling framework and the risks outlined in the [OWASP Top 10 Privacy Risks 2021](https://owasp.org/www-project-top-10-privacy-risks/). 
+
+By analyzing a system architecture model defined in a YAML file, Privitect automatically flags potential privacy threats across core [LINDDUN threat categories](https://linddun.org/threat-types/), including `Linking`, `Identifying`, `Data Disclosure`, `Unawareness`, and `Non-compliance`.
 
 Privitect provides:
 
-- A set of 12 privacy rules implemented in Go, running alongside Threagile's built-in security rules.
-- Mapping of each rule to [LINDDUN Threat Tree](https://linddun.org/threat-trees/) categories and/or OWASP Top 10 Privacy Risks.
-- YAML-based test models for each rule to validate behavior against predefined scenarios.
-- A Docker-based quickstart for immediate evaluation of your architecture model.
-
-[CONTRIBUTING.md](./CONTRIBUTING.md) has guidelines for contributing new privacy rules or improvements.
+- **A suite of 12 privacy rules** implemented in Go, executing concurrently alongside Threagile's built-in security rules.
+- **Direct architectural mappings** for each rule to [LINDDUN Threat Tree](https://linddun.org/threat-trees/) categories, the OWASP Top 10 Privacy Risks, or both.
+- **Pre-configured, YAML-based test models** to validate rule behavior against predefined threat scenarios.
+- **A Docker-based quickstart environment** for the immediate evaluation of your architecture models.
 
 ## 📖 Background
 
@@ -39,46 +43,46 @@ The name LINDDUN is an acronym representing seven key privacy threat categories:
 The privacy rules are implemented as Go files in `pkg/risks/privacy`. Each rule is encapsulated in a struct providing:
 
 - **`Category()`** — Defines the rule's metadata: title, description, and detection logic.
-- **`GenerateRisks(model *types.Model) ([]*types.Risk, error)`** — Analyzes the system model and generates risks.
+- **`GenerateRisks(model *types.Model) ([]*types.Risk, error)`** — Analyzes the system model and generates potential threats.
 - **`createRisk(...)`** — Creates a risk object with details about the identified issue.
 
 ### List of Rules
 
 1. **Data Disclosure by Unnecessary Propagation** (`custom-privacy-data-disclosure-by-unnecessary-propagation-rule.go`)
-   Detects risks where personal data (PI) is unnecessarily propagated to technical assets that do not require it, violating data minimization principles. *(LINDDUN DD3.2)*
+   Detects threats where personal data (PI) is unnecessarily propagated to technical assets that do not require it, violating data minimization principles. *(LINDDUN DD3.2)*
 
 2. **Data Disclosure by Unnecessary Retention** (`custom-privacy-data-disclosure-by-unnecessary-retention-rule.go`)
-   Identifies risks where personal data (PI) is retained beyond its operational need, violating data retention policies. *(LINDDUN DD3.4)*
+   Identifies threats where personal data (PI) is retained beyond its operational need, violating data retention policies. *(LINDDUN DD3.4)*
 
 3. **Data Minimization and Destruction** (`custom-privacy-data-minimization-and-destruction-rule.go`)
-   Detects risks where personal data (PI) is received but not sent, stored, or processed, violating data minimization principles. *(LINDDUN DD1.1)*
+   Detects threats where personal data (PI) is received but not sent, stored, or processed, violating data minimization principles. *(LINDDUN DD1.1)*
 
 4. **Data Minimization and Exclusion** (`custom-privacy-data-minimization-and-exclusion-rule.go`)
-   Identifies risks where personal data is received but not used, violating data minimization and exclusion principles. *(LINDDUN Nc1.1.2)*
+   Identifies threats where personal data is received but not used, violating data minimization and exclusion principles. *(LINDDUN Nc1.1.2)*
 
 5. **Disclosure by Publishing** (`custom-privacy-disclosure-by-publishing-rule.go`)
-   Flags risks where personal data is published or stored in internet-facing systems, leading to potential disclosure. *(LINDDUN DD4.2)*
+   Flags threats where personal data is published or stored in internet-facing systems, leading to potential disclosure. *(LINDDUN DD4.2)*
 
 6. **Improper PI Management** (`custom-privacy-improper-pi-management-rule.go`)
-   Detects risks when the organization lacks proper data lifecycle management, flagging all personal data assets as improperly managed. *(LINDDUN Nc.2)*
+   Detects threats when the organization lacks proper data lifecycle management, flagging all personal data assets as improperly managed. *(LINDDUN Nc.2)*
 
 7. **Insecure Data Storage** (`custom-privacy-insecure-data-storage-rule.go`)
-   Identifies risks where personal data is stored without encryption in persistent storage systems. *(OWASP Top 10 Privacy: Operator-Side Data Leakage)*
+   Identifies threats where personal data is stored without encryption in persistent storage systems. *(OWASP Top 10 Privacy: Operator-Side Data Leakage)*
 
 8. **Insufficient Access Management** (`custom-privacy-insufficient-access-management-rule.go`)
-   Flags risks where personal data is transferred without proper authentication or authorization. *(OWASP Top 10 Privacy: Operator-Side Data Leakage)*
+   Flags threats where personal data is transferred without proper authentication or authorization. *(OWASP Top 10 Privacy: Operator-Side Data Leakage)*
 
 9. **Lack of Data Access Mechanism** (`custom-privacy-lack-of-data-access-mechanism-rule.go`)
-   Detects risks when the system does not provide mechanisms for users to access their personal data. *(LINDDUN U2.2)*
+   Detects threats when the system does not provide mechanisms for users to access their personal data. *(LINDDUN U2.2)*
 
 10. **Linking Through Unique or Quasi-Identifier Combination** (`custom-privacy-linking-through-unique-or-quasi-identifier-combination-rule.go`)
-    Identifies risks where data subjects can be linked using direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold. *(LINDDUN L1.1, L2.1.1, L2.1.2)*
+    Identifies threats where data subjects can be linked using direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold. *(LINDDUN L1.1, L2.1.1, L2.1.2)*
 
 11. **Receiving Identifying Data** (`custom-privacy-receiving-identifying-data-rule.go`)
-    Flags risks where non-authenticating or non-network-management systems receive direct identifiers (DI) or quasi-identifiers (QI). *(LINDDUN I1, I2.1)*
+    Flags threats where non-authenticating or non-network-management systems receive direct identifiers (DI) or quasi-identifiers (QI). *(LINDDUN I1, I2.1)*
 
 12. **Storing Identifying Data** (`custom-privacy-storing-identifying-data-rule.go`)
-    Detects risks where technical assets store direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold. *(LINDDUN I.2)*
+    Detects threats where technical assets store direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold. *(LINDDUN I.2)*
 
 Test models (YAML) for each rule are located in `demo/privacy/`. More details are available in [docs/privacy-rules.md](./docs/privacy-rules.md).
 
@@ -109,7 +113,7 @@ Test models (YAML) for each rule are located in `demo/privacy/`. More details ar
    Click `Choose File`, select a YAML model file (test models are in `demo/privacy/`), then click `Analyze`.
 
 5. **Review results:**
-   A `threagile-result.zip` will be downloaded. Unzip and open `risks.xlsx` to view detected privacy (and security) risks.
+   A `threagile-result.zip` will be downloaded. Unzip and open `risks.xlsx` to view detected privacy (and security) threats.
 
 ## 🤝 Contribution
 
@@ -127,7 +131,7 @@ We welcome all kinds of contributions to this repository! Please have a look at 
 
 ## About Threagile
 
-Privitect is built on top of [Threagile](https://threagile.io/) — an [open-source toolkit](https://github.com/Threagile/threagile) for agile threat modeling. Threagile allows you to model an architecture with its assets as a YAML file directly inside the IDE. Upon execution, all standard risk rules (and any custom rules) are checked against the model.
+Privitect is built on top of [Threagile](https://threagile.io/) — an [open-source toolkit](https://github.com/Threagile/threagile) for agile threat modeling. Threagile allows you to model an architecture with its assets as a YAML file directly inside the IDE. Upon execution, all standard threat rules (and any custom rules) are checked against the model.
 
 For more information on using Threagile directly, see:
 
