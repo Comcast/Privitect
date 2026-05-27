@@ -554,7 +554,7 @@ technical_assets:
 trust_boundaries:
   CC:
     id: cc-tb
-    description: Comcast Trust Boundary
+    description: Organization Trust Boundary
     type: network-cloud-security-group # values: see help
     tags:
     technical_assets_inside: # sequence of IDs to reference
