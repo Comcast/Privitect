@@ -1,19 +1,33 @@
-# Privacy Rules for Privacy Threat Analysis
+<div align="center">
+  <img src="./assets/Privitect-logo-20260527-00.png" alt="Privitect Logo" width="800"/>
+  <h1>Privitect – An Automated Privacy Risk Detection Tool</h1>
+  <p><em>Design <b>Priv</b>acy In. Arch<b>itect</b> Out The Risk.</em></p>
+</div>
 
-Privacy threat analysis is critical to verify the privacy posture of an application just like the security threat analysis is important for the secure software development lifecycle.
+<!-- ![image](./assets/Privitect-logo-20260527-00.png) -->
+<!-- # 🔒 Privitect – An Automated Privacy Risk Detection Tool -->
 
-## About Privacy Rules in `pkg/risks/privacy`
 
-The folder `pkg/risks/privacy` contains the implementation of various privacy rules in Go (`.go` files) that are used to identify and assess privacy risks in a system model. These rules analyze the system's architecture, data assets, and technical assets to detect potential privacy violations and generate corresponding risks. Each rule is designed to address specific privacy concerns, such as improper data management, lack of access mechanisms, etc. These rules are similar to how the in-build security rules are implemented within [Threagile](https://threagile.io/) to detect security risks. We leverage the [Threagile repository](https://github.com/Threagile/threagile) to realise the privacy rules. 
+Privacy threat analysis is critical to verifying the privacy posture of an application, just as security threat analysis is essential for the secure software development lifecycle. **Privitect** extends [Threagile](https://threagile.io/), which is an open-source agile threat modeling toolkit, with a suite of **12 privacy rules** that automatically detect privacy risks in a system architecture model.
 
-These privacy rules have been aligned with the [LINDDUN](https://linddun.org/) privacy threat modeling framework for user reference. LINDDUN is designed to help identify and mitigate privacy threats in software systems and IT landscapes. The privacy rules' risk-detection logic and their mitigations can address some of the types of risks that are referred in the threat categories from [LINDDUN Threat Trees](https://linddun.org/threat-trees/). These categories are `Linking`, `Identifying`, `Data Disclosure`, `Unawareness and Non-compliance`. Two of the twelve rules detect risks described in the `Operator-Side Data Leakage` risk identified in the [OWASP](https://owasp.org/) [Top 10 Privacy Risks 2021](https://owasp.org/www-project-top-10-privacy-risks/).
+The privacy rules are aligned with the [LINDDUN](https://linddun.org/) privacy threat modeling framework and risks from the [OWASP Top 10 Privacy Risks 2021](https://owasp.org/www-project-top-10-privacy-risks/). Given an architecture model (a YAML file), Privitect identifies potential privacy violations across [LINDDUN](https://linddun.org/threat-types/) threat categories such as `Linking`, `Identifying`, `Data Disclosure`, `Unawareness`, and `Non-compliance`.
 
-## Background
+Privitect provides:
+
+- A set of 12 privacy rules implemented in Go, running alongside Threagile's built-in security rules.
+- Mapping of each rule to [LINDDUN Threat Tree](https://linddun.org/threat-trees/) categories and/or OWASP Top 10 Privacy Risks.
+- YAML-based test models for each rule to validate behavior against predefined scenarios.
+- A Docker-based quickstart for immediate evaluation of your architecture model.
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) has guidelines for contributing new privacy rules or improvements.
+
+## 📖 Background
 
 ### LINDDUN
-[LINDDUN](https://linddun.org/) is a privacy threat modeling framework designed to help identify and mitigate privacy threats in software systems and IT landscapes. It provides a structured and systematic approach to analyze potential privacy issues early in the development lifecycle, supporting the principles of privacy-by-design.   
 
-The name LINDDUN is an acronym representing seven key privacy threat categories it focuses on:   
+[LINDDUN](https://linddun.org/) is a privacy threat modeling framework designed to help identify and mitigate privacy threats in software systems and IT landscapes. It provides a structured and systematic approach to analyze potential privacy issues early in the development lifecycle, supporting the principles of privacy-by-design.
+
+The name LINDDUN is an acronym representing seven key privacy threat categories:
 
 1. **`Linking`**: Threats related to combining different pieces of data, potentially from various sources, to build a more comprehensive picture of an individual, even if the individual's identity isn't directly revealed.
 2. **`Identifying`**: Threats where an individual's identity can be determined from data that is not intended to be identifying.
@@ -24,258 +38,109 @@ The name LINDDUN is an acronym representing seven key privacy threat categories 
 7. **`Non-compliance`**: Threats arising from the failure to comply with relevant privacy regulations, policies, or legal requirements.   
 
 
-## Overview of Privacy Rules
+## 🔍 Privacy Rules
 
-The privacy rules are implemented as Go files in this folder. Each rule is encapsulated in a struct and provides the following key methods:
-- **`Category()`**: Defines the metadata for the rule, including its title, description, and detection logic.
-- **`GenerateRisks(model *types.Model) ([]*types.Risk, error)`**: Analyzes the system model and generates risks based on the rule's detection logic.
-- **`createRisk(...)`**: Creates a risk object with details about the identified issue.
+The privacy rules are implemented as Go files in `pkg/risks/privacy`. Each rule is encapsulated in a struct providing:
 
-### List of Privacy Rules
+- **`Category()`** — Defines the rule's metadata: title, description, and detection logic.
+- **`GenerateRisks(model *types.Model) ([]*types.Risk, error)`** — Analyzes the system model and generates risks.
+- **`createRisk(...)`** — Creates a risk object with details about the identified issue.
 
-1. **`custom-privacy-data-disclosure-by-unnecessary-propagation-rule.go`**
-   - Detects risks where personal data (PI) is unnecessarily propagated to technical assets that do not require it, violating data minimization principles.
-   - Similar classes of risks are described in the threat Data Disclosure
-(DD3.2) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+### List of Rules
 
-2. **`custom-privacy-data-disclosure-by-unnecessary-retention-rule.go`**
-   - Identifies risks where personal data (PI) is retained by a technical asset beyond its operational need, violating data retention policies.
-   - Similar classes of risks are described in the  threat Data Disclosure
-(DD3.4) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+1. **Data Disclosure by Unnecessary Propagation** (`custom-privacy-data-disclosure-by-unnecessary-propagation-rule.go`)
+   Detects risks where personal data (PI) is unnecessarily propagated to technical assets that do not require it, violating data minimization principles. *(LINDDUN DD3.2)*
 
-3. **`custom-privacy-data-minimization-and-destruction-rule.go`**
-   - Detects risks where personal data (PI) is received but not sent, stored, or processed, violating data minimization principles.
-   - Similar classes of risks are described in the threat Data Disclosure
-(DD1.1) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+2. **Data Disclosure by Unnecessary Retention** (`custom-privacy-data-disclosure-by-unnecessary-retention-rule.go`)
+   Identifies risks where personal data (PI) is retained beyond its operational need, violating data retention policies. *(LINDDUN DD3.4)*
 
-4. **`custom-privacy-data-minimization-and-exclusion-rule.go`**
-   - Identifies risks where personal data is received by a technical asset but is not used, violating data minimization and exclusion principles.
-   - Similar classes of risks are described in the threat Non-Compliance
-(Nc1.1.2) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+3. **Data Minimization and Destruction** (`custom-privacy-data-minimization-and-destruction-rule.go`)
+   Detects risks where personal data (PI) is received but not sent, stored, or processed, violating data minimization principles. *(LINDDUN DD1.1)*
 
-5. **`custom-privacy-disclosure-by-publishing-rule.go`**
-   - Flags risks where personal data is published or stored in internet-facing systems or external entities, leading to potential disclosure.
-   - Similar classes of risks are described in the threat Data Disclosure (DD.4.2) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+4. **Data Minimization and Exclusion** (`custom-privacy-data-minimization-and-exclusion-rule.go`)
+   Identifies risks where personal data is received but not used, violating data minimization and exclusion principles. *(LINDDUN Nc1.1.2)*
 
-6. **`custom-privacy-improper-pi-management-rule.go`**
-   - Detects risks when the organization lacks proper data lifecycle management, flagging all personal data assets as improperly managed.
-   - Similar classes of risks are described in the threat Non-compliance (Nc.2) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+5. **Disclosure by Publishing** (`custom-privacy-disclosure-by-publishing-rule.go`)
+   Flags risks where personal data is published or stored in internet-facing systems, leading to potential disclosure. *(LINDDUN DD4.2)*
 
-7. **`custom-privacy-insecure-data-storage-rule.go`**
-   - Identifies risks where personal data is stored without encryption in persistent storage systems.
-   - Similar classes of risks are described in the threat `Operator-Side Data Leakage` referred in [OWASP](https://owasp.org/www-project-top-10-privacy-risks/).
+6. **Improper PI Management** (`custom-privacy-improper-pi-management-rule.go`)
+   Detects risks when the organization lacks proper data lifecycle management, flagging all personal data assets as improperly managed. *(LINDDUN Nc.2)*
 
-8. **`custom-privacy-insufficient-access-management-rule.go`**
-   - Flags risks where personal data is transferred without proper authentication or authorization mechanisms.
-   - Similar classes of risks are described in the threat `Operator-Side Data Leakage` referred in [OWASP](https://owasp.org/www-project-top-10-privacy-risks/).
+7. **Insecure Data Storage** (`custom-privacy-insecure-data-storage-rule.go`)
+   Identifies risks where personal data is stored without encryption in persistent storage systems. *(OWASP Top 10 Privacy: Operator-Side Data Leakage)*
 
-9. **`custom-privacy-lack-of-data-access-mechanism-rule.go`**
-   - Detects risks when the system does not provide mechanisms for users to access their personal data.
-   - Similar classes of risks are described in the threat Unawareness and Unintervenability (U.2.2) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+8. **Insufficient Access Management** (`custom-privacy-insufficient-access-management-rule.go`)
+   Flags risks where personal data is transferred without proper authentication or authorization. *(OWASP Top 10 Privacy: Operator-Side Data Leakage)*
 
-10. **`custom-privacy-linking-through-unique-or-quasi-identifier-combination-rule.go`**
-      - Identifies risks where data subjects can be linked using direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold.
-      - Similar classes of risks are described in the threat Linking (L.1.1, L.2.1.1, L.2.1.2) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+9. **Lack of Data Access Mechanism** (`custom-privacy-lack-of-data-access-mechanism-rule.go`)
+   Detects risks when the system does not provide mechanisms for users to access their personal data. *(LINDDUN U2.2)*
 
-11. **`custom-privacy-receiving-identifying-data-rule.go`**
-      - Flags risks where non-authenticating or non-network management systems receive direct identifiers (DI) or quasi-identifiers (QI).
-      - Similar classes of risks are described in the threat Identifiability (I.1, I.2.1) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+10. **Linking Through Unique or Quasi-Identifier Combination** (`custom-privacy-linking-through-unique-or-quasi-identifier-combination-rule.go`)
+    Identifies risks where data subjects can be linked using direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold. *(LINDDUN L1.1, L2.1.1, L2.1.2)*
 
-12. **`custom-privacy-storing-identifying-data-rule.go`**
-    - Detects risks where technical assets store direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold.
-    - Similar classes of risks are described in the threat Identifiability (I.2) referred in [LINDDUN Threat Tree](https://linddun.org/threat-trees/).
+11. **Receiving Identifying Data** (`custom-privacy-receiving-identifying-data-rule.go`)
+    Flags risks where non-authenticating or non-network-management systems receive direct identifiers (DI) or quasi-identifiers (QI). *(LINDDUN I1, I2.1)*
 
----
+12. **Storing Identifying Data** (`custom-privacy-storing-identifying-data-rule.go`)
+    Detects risks where technical assets store direct identifiers (DI) or combinations of quasi-identifiers (QI) exceeding a threshold. *(LINDDUN I.2)*
 
-## Corresponding Test Files
+Test models (YAML) for each rule are located in `demo/privacy/`. More details are available in [docs/privacy-rules.md](./docs/privacy-rules.md).
 
-The corresponding test files for these privacy rules are stored in the `demo/privacy` folder. These files are written in YAML format and are used to validate the behavior of the privacy rules against predefined scenarios.
+## 🚀 Quickstart
 
-### Structure of Test Files
+### Prerequisites
 
-Each test file contains System Model: A representation of the system's architecture:
-- technical assets
-- data assets
-- technical and data assets' relationships
+- [Docker](https://www.docker.com/)
 
-### Running Tests
+### Steps
 
-To run the tests:
-
-1. Build the docker image:
-   ```
+1. **Build the Docker image:**
+   ```bash
    docker build --no-cache --platform linux/x86_64 --pull --rm -f "Dockerfile.local" -t threagile:privacy20250501 "."
    ```
 
-2. Start the server based on the Threagile image consisting of the privacy rules:
-   ```
-   docker run --rm -it --shm-size=256m -p 8080:8080 --name threagile-server --mount 'type=volume,src=threagile-storage,dst=/data,readonly=false' threagile:privacy20250501 server 8080
-   ```
-
-3. Navigate to the following link in the browser:
-   ```
-   http://localhost:8080/
+2. **Start the server:**
+   ```bash
+   docker run --rm -it --shm-size=256m -p 8080:8080 --name threagile-server \
+     --mount 'type=volume,src=threagile-storage,dst=/data,readonly=false' \
+     threagile:privacy20250501 server 8080
    ```
 
-4. On complete page load, click `Choose File` button and choose the .yaml file for the model that you need to evaluate for privacy risks. After choosing, click `Analyze`. The test model (.yaml) files for privacy are located at `demo/privacy/`.
+3. **Open the browser:**
+   Navigate to [http://localhost:8080](http://localhost:8080).
 
-5. Once the analysis is complete, a report, e.g. `threagile-result.zip`, will be downloaded. Unzip and open the `risks.xlsx` file for viewing the privacy risks along with security risks, if any.
-## Contributors
-- Nitish M. Uplavikar
-   - Research Engineer, Comcast Cable Communications
-   - nitish_uplavikar@comcast.com
-- Nuray Baltaci Akhuseyinoglu
-   - Research Engineer, Comcast Cable Communications
-   - Nuray_BaltaciAkhuseyinoglu@comcast.com
-- Bahman Rashidi
-   - Sr. Director, Comcast Cable Communications
-   - bahman_rashidi@comcast.com
+4. **Analyze your model:**
+   Click `Choose File`, select a YAML model file (test models are in `demo/privacy/`), then click `Analyze`.
 
-# Threagile
+5. **Review results:**
+   A `threagile-result.zip` will be downloaded. Unzip and open `risks.xlsx` to view detected privacy (and security) risks.
 
-[![Threagile Community Chat](https://badges.gitter.im/Threagile/community.svg)](https://gitter.im/Threagile/community)
+## 🤝 Contribution
 
-## Agile Threat Modeling Toolkit
-Threagile (see [threagile.io](https://threagile.io) for more details) is an open-source toolkit for
-agile threat modeling:
+We welcome all kinds of contributions to this repository! Please have a look at [CONTRIBUTING.md](./CONTRIBUTING.md) for more information and guidelines.
 
-It allows to model an architecture with its assets in an agile fashion as a YAML file directly inside the IDE.
-Upon execution of the Threagile toolkit all standard risk rules (as well as individual custom rules if present)
-are checked against the architecture model. You can find more information about model schema [here](./docs/model.md).
+## 👥 Contributors
 
-The tool have various [commands](./docs/commands.md) and is highly configurable via [flags](./docs/flags.md) and [config](./docs/config.md).
+- **Nitish M. Uplavikar** — Research Engineer, Comcast Cable Communications ([nitish_uplavikar@comcast.com](mailto:nitish_uplavikar@comcast.com))
+- **Jayati Dev** — Research Engineer, Comcast Cable Communications ([jayati_dev@comcast.com](mailto:Jayati_Dev@comcast.com))
+- **Bahman Rashidi** — Director, Comcast Cable Communications ([bahman_rashidi@comcast.com](mailto:bahman_rashidi@comcast.com))
+- **Vaibhav Garg** — Director, Comcast Cable Communications ([vaibhav_garg@comcast.com](mailto:vaibhav_garg@comcast.com))
+- **Nuray Baltaci Akhuseyinoglu** — Researcher
 
-We know that modifying yaml file via text editor may be tough and to simplify it we introduced:
+---
 
-- [includes](./docs/includes.md)
-- [macros](./docs/macros.md)
+## About Threagile
 
-Efforts on UI are ongoing and there are few attempts to do it although that is far from being ready.
+Privitect is built on top of [Threagile](https://threagile.io/) — an [open-source toolkit](https://github.com/Threagile/threagile) for agile threat modeling. Threagile allows you to model an architecture with its assets as a YAML file directly inside the IDE. Upon execution, all standard risk rules (and any custom rules) are checked against the model.
 
-[Here](./docs/how-to.md) may be useful use cases on how others are using the tool and may be helpful to simplify onboarding of Threagile tool for your team.
+For more information on using Threagile directly, see:
 
-Threagile now contains 12 privacy rules that detect privacy risks for a given architecture model (in a YAML file). These privacy rules detect risks which could be classified under threat categories like `Linking`, `Identifying`, `Data Disclosure`, `Unawareness` and `Non-compliance` found in the [LINDDUN](https://linddun.org/) privacy threat modeling framework. More details can be found in the [privacy-rules doc](./docs/privacy-rules.md).
+- [Model schema](./docs/model.md)
+- [Commands](./docs/commands.md)
+- [Flags](./docs/flags.md)
+- [Configuration](./docs/config.md)
+- [Includes](./docs/includes.md)
+- [Macros](./docs/macros.md)
+- [How-to guides](./docs/how-to.md)
+- [Releases](./docs/releases.md)
 
-## Execution via Docker Container
-The easiest way to execute Threagile on the commandline is via its Docker container:
-
-```shell
-    docker run --rm -it threagile/threagile --help
-```
-
-Which will give you an output with possible flags that can be used with Threagile.
-
-```
-      _____ _                          _ _
-     |_   _| |__  _ __ ___  __ _  __ _(_) | ___
-       | | | '_ \| '__/ _ \/ _` |/ _` | | |/ _ \
-       | | | | | | | |  __/ (_| | (_| | | |  __/
-       |_| |_| |_|_|  \___|\__,_|\__, |_|_|\___|
-                                 |___/
-    Threagile - Agile Threat Modeling
-
-
-    Documentation: https://threagile.io
-    Docker Images: https://hub.docker.com/r/threagile/threagile
-    Sourcecode: https://github.com/threagile
-    License: Open-Source (MIT License)
-    Version: 1.0.0 (20231104141112)
-
-
-    Usage: threagile [options]
-
-
-    Options:
-
-      -background string
-        	background pdf file (default "background.pdf")
-      -create-editing-support
-        	just create some editing support stuff in the output directory
-      -create-example-model
-        	just create an example model named threagile-example-model.yaml in the output directory
-      -create-stub-model
-        	just create a minimal stub model named threagile-stub-model.yaml in the output directory
-      -custom-risk-rules-plugins string
-        	comma-separated list of plugins (.so shared object) file names with custom risk rules to load
-      -diagram-dpi int
-        	DPI used to render: maximum is 240 (default 120)
-      -execute-model-macro string
-        	Execute model macro (by ID)
-      -generate-data-asset-diagram
-        	generate data asset diagram (default true)
-      -generate-data-flow-diagram
-        	generate data-flow diagram (default true)
-      -generate-report-pdf
-        	generate report pdf, including diagrams (default true)
-      -generate-risks-excel
-        	generate risks excel (default true)
-      -generate-risks-json
-        	generate risks json (default true)
-      -generate-stats-json
-        	generate stats json (default true)
-      -generate-tags-excel
-        	generate tags excel (default true)
-      -generate-technical-assets-json
-        	generate technical assets json (default true)
-      -ignore-orphaned-risk-tracking
-        	ignore orphaned risk tracking (just log them) not matching a concrete risk
-      -list-model-macros
-        	print model macros
-      -list-risk-rules
-        	print risk rules
-      -list-types
-        	print type information (enum values to be used in models)
-      -model string
-        	input model yaml file (default "threagile.yaml")
-      -output string
-        	output directory (default ".")
-      -print-3rd-party-licenses
-        	print 3rd-party license information
-      -print-license
-        	print license information
-      -server int
-        	start a server (instead of commandline execution) on the given port
-      -skip-risk-rules string
-        	comma-separated list of risk rules (by their ID) to skip
-      -verbose
-        	verbose output
-      -version
-        	print version
-
-
-    Examples:
-
-    If you want to create an example model (via docker) as a starting point to learn about Threagile just run:
-     docker run --rm -it -v "$(pwd)":/app/work threagile/threagile --create-example-model --output /app/work
-
-    If you want to create a minimal stub model (via docker) as a starting point for your own model just run:
-     docker run --rm -it -v "$(pwd)":/app/work threagile/threagile --create-stub-model --output /app/work
-
-    If you want to execute Threagile on a model yaml file (via docker):
-     docker run --rm -it -v "$(pwd)":/app/work threagile/threagile --verbose --model /app/work/threagile.yaml --output /app/work
-
-    If you want to run Threagile as a server (REST API) on some port (here 8080):
-     docker run --rm -it --shm-size=256m -p 8080:8080 --name threagile-server --mount 'type=volume,src=threagile-storage,dst=/data,readonly=false' threagile/threagile -server 8080
-
-    If you want to find out about the different enum values usable in the model yaml file:
-     docker run --rm -it threagile/threagile -list-types
-
-    If you want to use some nice editing help (syntax validation, autocompletion, and live templates) in your favourite IDE:
-     docker run --rm -it -v "$(pwd)":/app/work threagile/threagile --create-editing-support --output /app/work
-
-    If you want to list all available model macros (which are macros capable of reading a model yaml file, asking you questions in a wizard-style and then update the model yaml file accordingly):
-     docker run --rm -it threagile/threagile -list-model-macros
-
-    If you want to execute a certain model macro on the model yaml file (here the macro add-build-pipeline):
-     docker run --rm -it -v "$(pwd)":/app/work threagile/threagile --model /app/work/threagile.yaml --output /app/work --execute-model-macro add-build-pipeline
-```
-
-## Releases
-
-The information about releases can be found at [releases page](./docs/releases.md).
-
-## Contribution
-
-You are very welcome to contribute into the project in any way. If you'd like to add new feature or fix the bug in the code base  please follow [contribution guide](./CONTRIBUTING.md).
-
-Otherwise please create GitHub discussion or issue and contributors will find some time to respond.

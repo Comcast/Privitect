@@ -120,13 +120,3 @@ To run the tests:
 4. On complete page load, click `Choose File` button and choose the .yaml file for the model that you need to evaluate for privacy risks. After choosing, click `Analyze`. The test model (.yaml) files for privacy are located at `demo/privacy/`.
 
 5. Once the analysis is complete, a report, e.g. `threagile-result.zip`, will be downloaded. Unzip and open the `risks.xlsx` file for viewing the privacy risks along with security risks, if any.
-## Contributors
-- Nitish M. Uplavikar
-   - Research Engineer, Comcast Cable Communications
-   - nitish_uplavikar@comcast.com
-- Nuray Baltaci Akhuseyinoglu
-   - Research Engineer, Comcast Cable Communications
-   - Nuray_BaltaciAkhuseyinoglu@comcast.com
-- Bahman Rashidi
-   - Sr. Director, Comcast Cable Communications
-   - bahman_rashidi@comcast.com
