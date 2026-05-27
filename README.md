@@ -4,10 +4,6 @@
   <p><em>Design <b>Priv</b>acy In. Arch<b>itect</b> Out The Risk.</em></p>
 </div>
 
-<!-- ![image](./assets/Privitect-logo-20260527-00.png) -->
-<!-- # 🔒 Privitect – An Automated Privacy Risk Detection Tool -->
-
-
 Privacy threat analysis is critical to verifying the privacy posture of an application, just as security threat analysis is essential for the secure software development lifecycle. **Privitect** extends [Threagile](https://threagile.io/), which is an open-source agile threat modeling toolkit, with a suite of **12 privacy rules** that automatically detect privacy risks in a system architecture model.
 
 The privacy rules are aligned with the [LINDDUN](https://linddun.org/) privacy threat modeling framework and risks from the [OWASP Top 10 Privacy Risks 2021](https://owasp.org/www-project-top-10-privacy-risks/). Given an architecture model (a YAML file), Privitect identifies potential privacy violations across [LINDDUN](https://linddun.org/threat-types/) threat categories such as `Linking`, `Identifying`, `Data Disclosure`, `Unawareness`, and `Non-compliance`.
@@ -96,14 +92,14 @@ Test models (YAML) for each rule are located in `demo/privacy/`. More details ar
 
 1. **Build the Docker image:**
    ```bash
-   docker build --no-cache --platform linux/x86_64 --pull --rm -f "Dockerfile.local" -t threagile:privacy20250501 "."
+   docker build --no-cache --platform linux/x86_64 --pull --rm -f "Dockerfile.local" -t privitect:privacy20250501 "."
    ```
 
 2. **Start the server:**
    ```bash
    docker run --rm -it --shm-size=256m -p 8080:8080 --name threagile-server \
      --mount 'type=volume,src=threagile-storage,dst=/data,readonly=false' \
-     threagile:privacy20250501 server 8080
+     privitect:privacy20250501 server 8080
    ```
 
 3. **Open the browser:**

@@ -111,6 +111,7 @@ func RunServer(config serverConfigReader, builtinRiskRules types.RiskRules) {
 	router.StaticFile("/js/schema.js", filepath.Join(s.config.GetServerFolder(), "static", "js", "schema.js"))                   // <==
 
 	router.StaticFile("/threagile.png", filepath.Join(s.config.GetServerFolder(), "static", "threagile.png")) // <==
+	router.StaticFile("/privitect.png", filepath.Join(s.config.GetServerFolder(), "static", "privitect.png"))
 	router.StaticFile("/site.webmanifest", filepath.Join(s.config.GetServerFolder(), "static", "site.webmanifest"))
 	router.StaticFile("/favicon.ico", filepath.Join(s.config.GetServerFolder(), "static", "favicon.ico"))
 	router.StaticFile("/favicon-32x32.png", filepath.Join(s.config.GetServerFolder(), "static", "favicon-32x32.png"))
