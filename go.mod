@@ -1,6 +1,6 @@
 module github.com/threagile/threagile
 
-go 1.24.2
+go 1.25.0
 
 require (
 	github.com/chzyer/readline v1.5.1
@@ -13,7 +13,7 @@ require (
 	github.com/wcharczuk/go-chart v2.0.1+incompatible
 	github.com/xuri/excelize/v2 v2.9.0
 	golang.org/x/crypto v0.37.0
-	golang.org/x/text v0.24.0
+	golang.org/x/text v0.35.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
@@ -58,7 +58,7 @@ require (
 	github.com/xuri/efp v0.0.0-20250227110027-3491fafc2b79 // indirect
 	github.com/xuri/nfp v0.0.0-20250226145837-86d5fc24b2ba // indirect
 	golang.org/x/arch v0.17.0 // indirect
-	golang.org/x/image v0.26.0 // indirect
+	golang.org/x/image v0.38.0 // indirect
 	golang.org/x/net v0.39.0 // indirect
 	google.golang.org/protobuf v1.36.6 // indirect
 )
